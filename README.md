@@ -63,7 +63,7 @@ reaches through the shell refs. So:
   factory through `createController(context)` if it can supply the context.
 
 Standalone UI mounting lands with the editor-features phase, alongside the
-spellcheck workers. See `research/editor-structure-implemented.md`.
+spellcheck workers.
 
 ## Module formats
 
@@ -96,23 +96,3 @@ That redirect is a correctness requirement, not an optimization:
 hold module-level mutable state. A duplicate copy would mean this plugin
 calling `refreshElementRefs()` on a different `refs` object than the one the
 core actually reads — so the controller would never find the banner.
-
-## Build
-
-From the repo root: `npm run pack -- open-lyric-plugin-transcript` (build
-`open-lyric` first — this package resolves against its `./internal` subpath).
-
-
-### Releasing to npm
-
-For maintainers, from a clean `main`:
-
-```bash
-npm test
-npm pack --dry-run                            # check which files go in the package
-npm whoami                                    # run `npm login` if this fails
-npm version patch --tag-version-prefix=""     # or minor / major
-npm publish
-git push origin main --follow-tags
-npm view open-lyric-plugin-transcript version # confirm the new version is live
-```
